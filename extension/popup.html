@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: Segoe UI, sans-serif; width: 300px; margin: 0; padding: 12px; background: #1c1b22; color: #e7e7ee; }
+    h1 { font-size: 14px; margin: 0 0 10px; letter-spacing: .3px; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin: 8px 0; font-size: 12px; }
+    select, button { background: #2b2a33; color: #e7e7ee; border: 1px solid #3f3e4d; border-radius: 6px; padding: 5px 8px; font-size: 12px; }
+    button { cursor: pointer; background: #4b3fd6; border-color: #4b3fd6; }
+    button:hover { background: #5b4fe6; }
+    .status { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #777; }
+    .ok { background: #2ecc71; }
+    .ko { background: #e74c3c; }
+    .meta { font-size: 11px; color: #a9a8b6; margin-top: 8px; line-height: 1.4; word-break: break-word; }
+    .assist { border-top: 1px solid #3f3e4d; margin-top: 10px; padding-top: 10px; }
+    .assist > label { display: block; font-size: 12px; margin-bottom: 6px; color: #c9c8d6; }
+    textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 44px; background: #2b2a33; color: #e7e7ee; border: 1px solid #3f3e4d; border-radius: 6px; padding: 6px 8px; font: 12px Segoe UI, sans-serif; }
+    textarea:focus { outline: 1px solid #5b4fe6; }
+    .check { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #b3b2c2; margin: 8px 0; }
+    .assist-actions { display: flex; gap: 8px; }
+    .assist-actions button { flex: 1; }
+    button.ghost { background: #2b2a33; border-color: #3f3e4d; }
+    button.stop { background: #b3382c; border-color: #b3382c; }
+    button.stop:hover { background: #c9473a; }
+    button:disabled { opacity: .55; cursor: default; }
+    input[type=password], input.txt, select.txt { width: 100%; box-sizing: border-box; background: #2b2a33; color: #e7e7ee; border: 1px solid #3f3e4d; border-radius: 6px; padding: 5px 8px; font: 12px Segoe UI, sans-serif; margin-bottom: 6px; }
+    .gem { border-top: 1px solid #3f3e4d; margin-top: 10px; padding-top: 10px; }
+    .gem > label.t { display: block; font-size: 12px; margin-bottom: 6px; color: #c9c8d6; }
+    .assist-state { font-size: 11px; color: #a9a8b6; margin-top: 8px; white-space: pre-wrap; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h1>Opera Eye</h1>
+  <div class="row">
+    <span><span id="dot" class="status"></span><span id="health">Pont : ?</span></span>
+  </div>
+  <div class="assist">
+    <label for="instruction">Compléter un formulaire</label>
+    <textarea id="instruction" rows="2" placeholder="Consigne (facultatif) : « je suis disponible mardi », « réponds au plus simple »…"></textarea>
+    <label class="check"><input type="checkbox" id="includeShot"> Joindre une capture d'écran à Gemini</label>
+    <label class="check" title="Formulaires intégrés (iframes) hébergés sur un autre site. Ton profil y sera écrit : ce site pourra le lire."><input type="checkbox" id="crossOrigin"> Inclure les formulaires intégrés d'autres domaines</label>
+    <div class="assist-actions">
+      <button id="assist">Compléter</button>
+      <button id="undo" class="ghost">Annuler</button>
+      <button id="stop" class="stop" style="display:none">Arrêter</button>
+    </div>
+    <div class="assist-state" id="assistState"></div>
+  </div>
+  <div class="gem">
+    <label class="t" for="gKey">Gemini (IA)</label>
+    <input type="password" id="gKey" placeholder="Clé API (laisser vide = clé actuelle)" autocomplete="off">
+    <select class="txt" id="gModel" title="Modèles disponibles avec cette clé, triés par usage récent">
+      <option value="gemini-flash-latest">Flash Latest (chargement…)</option>
+    </select>
+    <div class="assist-actions">
+      <button id="gSave" class="ghost">Enregistrer</button>
+      <button id="gTest">Tester</button>
+    </div>
+    <div class="assist-state" id="gState"></div>
+    <div class="assist-state" id="gModelsState"></div>
+  </div>
+  <div class="meta" id="meta">Chargement...</div>
+  <script src="config.js"></script>
+  <script src="gemini-config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

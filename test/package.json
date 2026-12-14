@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Dépendances des tests d'Opera Eye (npm install puis node formats.test.js)",
+  "devDependencies": { "jsdom": "^31.2.0" }
+}

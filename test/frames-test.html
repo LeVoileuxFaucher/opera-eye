@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Test multi-cadres</title>
+<script src="frames.js"></script>
+</head>
+<body>
+  <h1>Test multi-cadres (H5P)</h1>
+  <form action="/recherche" method="get">
+    <label>Prénom <input type="text" name="prenom" autocomplete="given-name"></label>
+    <input type="text" name="q" placeholder="Rechercher">
+    <input type="submit" value="OK">
+  </form>
+  <iframe id="fr" src="h5p-embed.html" style="width:100%;height:420px;border:0"></iframe>
+
+<script>
+(function () {
+  function inject(doc) {
+    return new Promise(function (resolve, reject) {
+      var s = doc.createElement('script');
+      s.src = 'assist.js';
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('assist.js non charge')); };
+      doc.head.appendChild(s);
+    });
+  }
+
+  function run() {
+    var fr = document.getElementById('fr');
+    Promise.all([inject(document), inject(fr.contentDocument)]).then(function () {
+      var top = window.__oeAssist.capture();
+      var inner = fr.contentWindow.__oeAssist.capture();
+      var merged = __oeFrames.merge([
+        { frameId: 0, data: top },
+        { frameId: 7, data: inner }
+      ]);
+
+      var report = {
+        topFields: top.fields.length,
+        topChoices: top.choices.length,
+        frameFields: inner.fields.length,
+        frameChoices: inner.choices.length,
+        mergedFields: merged.fields.length,
+        mergedChoices: merged.choices.length,
+        questions: merged.choices.map(function (c) { return c.question.slice(0, 90); }),
+        options: merged.choices.map(function (c) { return (c.options || []).map(function (o) { return o.label; }); })
+      };
+
+      var group = merged.choices.filter(function (c) { return /Observez/.test(c.question); })[0];
+      var aria = merged.choices.filter(function (c) { return /aisance/.test(c.question); })[0];
+
+      var actions = [];
+      if (group) actions.push({ type: 'choose', target: group.options[2].id, label: group.options[2].label });
+      if (aria) actions.push({ type: 'choose', target: aria.options[1].id, label: aria.options[1].label });
+      var nameField = merged.fields.filter(function (f) { return /Pr.nom/.test(f.label); })[0];
+      if (nameField) actions.push({ type: 'setValue', target: nameField.id, value: 'Alex' });
+
+      var split = __oeFrames.splitActions(merged, actions);
+      report.split = Array.from(split.byFrame.keys());
+      report.unknown = split.unknown.length;
+
+      var applied = [];
+      split.byFrame.forEach(function (acts, frameId) {
+        var win = frameId === 0 ? window : fr.contentWindow;
+        var res = win.__oeAssist.applyActions({ actions: acts, pageToken: merged.tokens[frameId] });
+        applied = applied.concat(res.applied || []);
+        if (!res.ok) report.error = res.error;
+      });
+      report.applied = applied;
+      report.topValue = (document.querySelector('[name="prenom"]') || {}).value || '';
+
+      var radios = fr.contentDocument.querySelectorAll('input[type="radio"]');
+      report.checkedInputs = Array.from(radios).map(function (r) { return r.checked ? r.value : null; }).filter(Boolean);
+      var ariaEls = fr.contentDocument.querySelectorAll('[role="radio"]');
+      report.ariaChecked = Array.from(ariaEls).map(function (e) { return e.getAttribute('aria-checked') === 'true' ? e.textContent.trim() : null; }).filter(Boolean);
+
+      var beforeUndo = report.checkedInputs.length + report.ariaChecked.length;
+      ['0', '7'].forEach(function (id) {
+        var win = id === '0' ? window : fr.contentWindow;
+        win.__oeAssist.undo();
+      });
+      var after = fr.contentDocument.querySelectorAll('input[type="radio"]:checked').length +
+        Array.from(fr.contentDocument.querySelectorAll('[role="radio"]')).filter(function (e) { return e.getAttribute('aria-checked') === 'true'; }).length;
+      report.undo = beforeUndo > 0 && after === 0;
+
+      window.__RESULT = JSON.stringify(report, null, 2);
+      var pre = document.createElement('pre');
+      pre.id = 'out';
+      pre.textContent = window.__RESULT;
+      document.body.appendChild(pre);
+    }).catch(function (e) {
+      window.__RESULT = 'ERREUR: ' + e.message;
+    });
+  }
+
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run);
+})();
+</script>
+</body>
+</html>

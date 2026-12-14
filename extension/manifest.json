@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Opera Eye Bridge",
+  "version": "1.6.1",
+  "description": "Envoie l'onglet actif à un pont local et remplit les formulaires avec Gemini, sur demande explicite.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "alarms",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1:8787/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/off16.png",
+    "32": "icons/off32.png",
+    "48": "icons/off48.png",
+    "128": "icons/off128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Opera Eye - page non visible",
+    "default_icon": {
+      "16": "icons/off16.png",
+      "32": "icons/off32.png",
+      "48": "icons/off48.png",
+      "128": "icons/off128.png"
+    }
+  }
+}

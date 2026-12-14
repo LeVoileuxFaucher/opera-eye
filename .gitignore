@@ -1,0 +1,14 @@
+# Secrets générés localement : ne jamais versionner.
+# config.js contient le jeton d'accès au pont, gemini-config.js la clé API.
+extension/config.js
+extension/gemini-config.js
+
+# Dépendances de test
+node_modules/
+test/node_modules/
+
+# Divers
+*.log
+Thumbs.db
+.DS_Store
+.env

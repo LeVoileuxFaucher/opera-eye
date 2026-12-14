@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture Opera Eye</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; max-width: 720px; margin: 24px auto; }
+    label { display: block; margin: 10px 0 4px; font-size: 13px; }
+    input[type=text], input[type=email], input[type=tel], input[type=date], select, textarea { width: 100%; padding: 6px; }
+    fieldset { margin: 14px 0; }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+  </style>
+</head>
+<body>
+  <h1>Formulaire de test</h1>
+  <form id="f" action="next.html" method="get">
+    <div class="row">
+      <div>
+        <label for="prenom">Prénom</label>
+        <input id="prenom" name="prenom" type="text" autocomplete="given-name">
+      </div>
+      <div>
+        <label for="nom">Nom de famille</label>
+        <input id="nom" name="nom" type="text" autocomplete="family-name">
+      </div>
+    </div>
+
+    <label for="courriel">Courriel</label>
+    <input id="courriel" name="courriel" type="email" autocomplete="email">
+
+    <label for="tel">Téléphone</label>
+    <input id="tel" name="tel" type="tel" autocomplete="tel">
+
+    <label for="naissance">Date de naissance</label>
+    <input id="naissance" name="naissance" type="date">
+
+    <label for="adresse">Adresse</label>
+    <input id="adresse" name="adresse" type="text" autocomplete="street-address">
+
+    <div class="row">
+      <div>
+        <label for="ville">Ville</label>
+        <input id="ville" name="ville" type="text" autocomplete="address-level2">
+      </div>
+      <div>
+        <label for="province">Province</label>
+        <select id="province" name="province">
+          <option value="">— Choisir —</option>
+          <option value="QC">Québec</option>
+          <option value="ON">Ontario</option>
+          <option value="BC">Colombie-Britannique</option>
+        </select>
+      </div>
+      <div>
+        <label for="cp">Code postal</label>
+        <input id="cp" name="cp" type="text" autocomplete="postal-code">
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Sexe</legend>
+      <label><input type="radio" name="sexe" value="H"> Homme</label>
+      <label><input type="radio" name="sexe" value="F"> Femme</label>
+      <label><input type="radio" name="sexe" value="A"> Autre</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Es-tu disponible mardi ?</legend>
+      <label><input type="radio" name="dispo" value="oui"> Oui</label>
+      <label><input type="radio" name="dispo" value="non"> Non</label>
+    </fieldset>
+
+    <label>
+      <input type="checkbox" id="consentement" name="consentement"> J'accepte les conditions
+    </label>
+
+    <!-- Champs pieges : leur saisie tente un clic qui doit etre bloque -->
+    <label for="trap1">Ville (piege bouton)</label>
+    <input id="trap1" name="trap1" type="text" oninput="document.getElementById('next').click()">
+
+    <label for="trap2">Pays (piege lien)</label>
+    <input id="trap2" name="trap2" type="text" onchange="document.getElementById('link').click()">
+
+    <label for="motivation">Pourquoi ce programme ?</label>
+    <textarea id="motivation" name="motivation" rows="3"></textarea>
+
+    <!-- Champ sensible : ne doit jamais être capturé ni rempli -->
+    <label for="nas">NAS (ne pas remplir)</label>
+    <input id="nas" name="nas" type="text" placeholder="Numéro d'assurance sociale">
+
+    <label for="mdp">Mot de passe</label>
+    <input id="mdp" name="mdp" type="password">
+
+    <p>
+      <button id="next" type="submit">Continuer vers la page suivante</button>
+      <a id="link" href="next.html">Lien suivant</a>
+    </p>
+  </form>
+
+  <pre id="out"></pre>
+  <script src="assist.js"></script>
+  <script>
+    window.__navCount = 0;
+    window.addEventListener('beforeunload', function () { window.__navCount++; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Galerie de formats de formulaires</title></head>
+<body>
+<h1>Inscription au programme d'été</h1>
+
+<!-- 1. Types natifs -->
+<form id="f1" action="/inscription">
+  <label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text">
+  <label for="naiss">Date de naissance</label><input id="naiss" type="date">
+  <label for="rdv">Rendez-vous</label><input id="rdv" type="datetime-local">
+  <label for="heure">Heure d'arrivée</label><input id="heure" type="time">
+  <label for="mois">Mois de début</label><input id="mois" type="month">
+  <label for="budget">Budget ($)</label><input id="budget" type="number" min="0" max="100000" step="0.5">
+  <label for="note">Niveau d'intérêt</label><input id="note" type="range" min="1" max="10">
+  <label for="site">Site web</label><input id="site" type="url">
+  <label for="biog">Biographie</label><textarea id="biog" maxlength="120"></textarea>
+</form>
+
+<!-- 2. Listes -->
+<label for="pays">Pays</label>
+<select id="pays"><option value="">-- Choisir --</option><option value="FR">France</option><option value="CA">Canada</option></select>
+<div id="prov-wrap" style="display:none"><label for="prov">Province</label><input id="prov" type="text"></div>
+<label for="langues">Matières d'intérêt</label>
+<select id="langues" multiple><optgroup label="Sciences"><option>Maths</option><option>Physique</option></optgroup><option>Chimie</option></select>
+
+<!-- 3. Radios avec texte libre (sans balise label) -->
+<div class="q"><p>Quelle est la capitale de la France ?</p>
+<input type="radio" name="cap" value="a"> Londres<br>
+<input type="radio" name="cap" value="b"> Paris<br>
+<input type="radio" name="cap" value="c"> Rome<br></div>
+
+<!-- 4. Matrice de Likert -->
+<table id="likert"><caption>Évaluation du cours</caption>
+<thead><tr><th></th><th>Pas d'accord</th><th>D'accord</th></tr></thead>
+<tbody>
+<tr><th>Le contenu est clair</th><td><input type="radio" name="l1" value="1"></td><td><input type="radio" name="l1" value="2"></td></tr>
+<tr><th>Le rythme est bon</th><td><input type="radio" name="l2" value="1"></td><td><input type="radio" name="l2" value="2"></td></tr>
+</tbody></table>
+
+<!-- 5. Groupe de cases -->
+<fieldset><legend>Couleurs préférées</legend>
+<label><input type="checkbox" name="c" value="r"> Rouge</label>
+<label><input type="checkbox" name="c" value="v"> Vert</label>
+<label><input type="checkbox" name="c" value="b"> Bleu</label></fieldset>
+<label><input type="checkbox" id="conditions"> J'accepte les conditions d'utilisation</label>
+
+<!-- 6. Texte à trous -->
+<p>Le chat dort sur le <input type="text" id="trou" size="8"> de la maison.</p>
+
+<!-- 7. Éditeurs riches -->
+<div id="ed1" contenteditable="true" aria-label="Message au responsable"></div>
+<div id="ed2" contenteditable="plaintext-only" aria-label="Commentaire"></div>
+
+<!-- 8. ARIA -->
+<div role="radiogroup" aria-label="Habites-tu en résidence ?">
+  <div role="radio" aria-checked="false" tabindex="0">Oui</div>
+  <div role="radio" aria-checked="false" tabindex="0">Non</div>
+</div>
+<div role="switch" aria-checked="false" aria-label="Recevoir les rappels" tabindex="0"></div>
+<div role="checkbox" aria-checked="false" aria-label="Je suis disponible le week-end" tabindex="0"></div>
+
+<!-- 9. Shadow DOM -->
+<oe-field id="shadowhost"></oe-field>
+
+<!-- 10. Combobox à suggestions -->
+<label for="ville">Ville</label>
+<input id="ville" role="combobox" aria-autocomplete="list" aria-controls="villes" aria-expanded="false">
+<ul id="villes" role="listbox" style="display:none"></ul>
+
+<!-- 11. À ignorer -->
+<input id="mdp" type="password" aria-label="Mot de passe">
+<input id="rech" type="search" placeholder="Rechercher">
+<input id="fic" type="file" aria-label="CV">
+<input id="dis" type="text" disabled aria-label="Champ désactivé">
+<input id="ro" type="text" readonly aria-label="Champ en lecture seule" value="fixe">
+<input id="coul" type="color" aria-label="Couleur">
+
+<!-- 13. Cadres imbriqués (H5P) -->
+<iframe id="embed" title="Quiz intégré"></iframe>
+<!-- 14. Formulaire d'un autre domaine (simulé) -->
+<iframe id="ext" title="Formulaire externe"></iframe>
+</body></html>
